@@ -1,0 +1,38 @@
+[
+  {
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "audience_levels": ["class_11_12"],
+    "scheme_name": "Hyderabad School Finance Clubs",
+    "benefit": "10th-12th workshops on UPI safety, basic budgeting, and savings discipline.",
+    "eligibility": "Students in Hyderabad schools and junior colleges.",
+    "language_support": ["te", "en", "hi"]
+  },
+  {
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "audience_levels": ["class_11_12", "undergraduate"],
+    "scheme_name": "Hyderabad Student Investor Basics Program",
+    "benefit": "Hands-on investment simulations, goal planning, and risk awareness.",
+    "eligibility": "11th-12th and undergraduate students in Hyderabad.",
+    "language_support": ["te", "en"]
+  },
+  {
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "audience_levels": ["undergraduate", "graduate"],
+    "scheme_name": "Hyderabad Campus Wealth Lab",
+    "benefit": "Bachelors and Masters learners get SIP planning and portfolio basics modules.",
+    "eligibility": "Any Hyderabad college student pursuing a degree.",
+    "language_support": ["en", "te", "hi"]
+  },
+  {
+    "state": "Telangana",
+    "district": "Hyderabad",
+    "audience_levels": ["graduate"],
+    "scheme_name": "Hyderabad Masters Tax and Credit Clinic",
+    "benefit": "Masters students get guided tax filing calendars and credit score optimization checklists.",
+    "eligibility": "Postgraduate learners in Hyderabad institutions.",
+    "language_support": ["en", "te", "hi"]
+  }
+]

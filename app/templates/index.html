@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-shape one"></div>
+  <div class="bg-shape two"></div>
+
+  <main class="layout">
+    <section class="hero card">
+      <p class="chip">Hyderabad Campus Edition</p>
+      <h1>Hyderabad Finance Studio</h1>
+      <p class="subtitle">A trendy, voice-first and text-first finance learning experience for Hyderabad students only.</p>
+      <div class="hero-tags">
+        <span>10th-12th Track</span>
+        <span>Bachelors Track</span>
+        <span>Masters Track</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Choose Your Learning Track</h2>
+      <div class="track-grid">
+        <article class="track-card school">
+          <h3>Young Learners (10th-12th)</h3>
+          <p>Learn budgeting, safe digital payments, and beginner investing with step-by-step guidance.</p>
+          <button type="button" class="prefillTrackBtn" data-track="school">Use 10th-12th Profile</button>
+        </article>
+        <article class="track-card college">
+          <h3>College Learners (Bachelors/Masters)</h3>
+          <p>Master cashflow planning, internships income, SIP discipline, taxes, and credit score growth.</p>
+          <button type="button" class="prefillTrackBtn" data-track="college">Use College Profile</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Account Access</h2>
+      <div class="two-col">
+        <form id="registerForm">
+          <h3>Register</h3>
+          <label>Name<input name="name" value="Aarav" required /></label>
+          <label>Email<input name="email" type="email" value="aarav@example.com" required /></label>
+          <label>Password<input name="password" type="password" value="password123" required /></label>
+          <label>Language
+            <select name="language">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="te">Telugu</option>
+              <option value="ta">Tamil</option>
+              <option value="kn">Kannada</option>
+              <option value="bn">Bangla</option>
+            </select>
+          </label>
+          <label>Level
+            <select name="level">
+              <option value="class_11_12">Class 11-12</option>
+              <option value="undergraduate">Undergraduate</option>
+              <option value="graduate">Graduate</option>
+            </select>
+          </label>
+          <label>Region (locked to Hyderabad)<input name="region" value="Hyderabad, Telangana" readonly /></label>
+          <button type="submit">Register</button>
+        </form>
+
+        <form id="loginForm">
+          <h3>Login</h3>
+          <label>Email<input name="email" type="email" value="aarav@example.com" required /></label>
+          <label>Password<input name="password" type="password" value="password123" required /></label>
+          <button type="submit">Login</button>
+          <p id="authStatus" class="mini"></p>
+          <button type="button" id="loadDashboardBtn">Load Dashboard</button>
+        </form>
+      </div>
+      <pre id="dashboardOutput">Dashboard not loaded.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Personal Coach</h2>
+      <form id="coachForm">
+        <div class="grid">
+          <label>Name<input name="name" value="Aarav" required /></label>
+          <label>Age<input name="age" type="number" value="16" min="12" max="60" required /></label>
+          <label>Level
+            <select name="level">
+              <option value="class_11_12">Class 11-12</option>
+              <option value="undergraduate">Undergraduate</option>
+              <option value="graduate">Graduate</option>
+            </select>
+          </label>
+          <label>Language
+            <select name="language">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="te">Telugu</option>
+              <option value="ta">Tamil</option>
+              <option value="kn">Kannada</option>
+              <option value="bn">Bangla</option>
+            </select>
+          </label>
+          <label>Region (locked to Hyderabad)<input name="region" value="Hyderabad, Telangana" readonly /></label>
+          <label>Income (monthly INR)<input name="income" type="number" value="12000" min="0" /></label>
+          <label>Expenses (monthly INR)<input name="expenses" type="number" value="9000" min="0" /></label>
+          <label>Risk Appetite
+            <select name="risk">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label>Goal
+          <textarea name="goal" rows="3" required>Learn investing basics and prepare for college finances.</textarea>
+        </label>
+        <button type="submit">Run Autonomous Coach</button>
+      </form>
+      <pre id="coachOutput">Your plan will appear here...</pre>
+    </section>
+
+    <section class="card two-col">
+      <div>
+        <h2>Text Agent</h2>
+        <form id="textAgentForm">
+          <label>Ask in text
+            <textarea name="text" rows="3" required>I want to improve my savings and understand tax filing basics.</textarea>
+          </label>
+          <button type="submit">Run Text Agent</button>
+        </form>
+        <pre id="textAgentOutput">Text agent output will appear here.</pre>
+      </div>
+      <div>
+        <h2>Voice Agent</h2>
+        <div class="voice-actions">
+          <button type="button" id="startVoiceBtn">Start Voice Input</button>
+          <button type="button" id="stopVoiceBtn">Stop Voice Input</button>
+          <button type="button" id="speakLastBtn">Speak Last Response</button>
+        </div>
+        <label>Voice transcript
+          <textarea id="voiceTranscript" rows="4">I need a beginner plan for investing safely in Hyderabad.</textarea>
+        </label>
+        <button type="button" id="runVoiceBtn">Run Voice Agent</button>
+        <pre id="voiceAgentOutput">Voice agent output will appear here.</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Hyperlocal Schemes</h2>
+      <form id="schemeForm" class="grid">
+        <label>State<input name="state" value="Telangana" readonly /></label>
+        <label>District<input name="district" value="Hyderabad" readonly /></label>
+        <label>Level
+          <select name="level">
+            <option value="class_11_12">Class 11-12</option>
+            <option value="undergraduate">Undergraduate</option>
+            <option value="graduate">Graduate</option>
+          </select>
+        </label>
+        <button type="submit">Find Local Schemes</button>
+      </form>
+      <pre id="schemeOutput">No scheme search yet.</pre>
+    </section>
+
+    <section class="card two-col">
+      <div>
+        <h2>Market Snapshot</h2>
+        <form id="marketForm">
+          <label>Ticker<input name="ticker" value="INFY.NS" /></label>
+          <button type="submit">Fetch Yahoo Finance Data</button>
+        </form>
+        <pre id="marketOutput">No market data loaded.</pre>
+      </div>
+
+      <div>
+        <h2>Investment Simulation</h2>
+        <form id="simForm">
+          <label>Amount (INR)<input name="amount" type="number" value="50000" min="1" /></label>
+          <label>Years<input name="years" type="number" value="8" min="1" max="40" /></label>
+          <label>Expected CAGR %<input name="cagr" type="number" value="12" min="0" max="60" /></label>
+          <label>Ticker<input name="ticker" value="^NSEI" /></label>
+          <button type="submit">Run Simulation</button>
+        </form>
+        <pre id="simOutput">No simulation run.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
